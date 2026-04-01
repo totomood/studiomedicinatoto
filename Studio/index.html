@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Studio Medicina</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090c;--s1:#101218;--s2:#161a24;--bd:#1f2433;--tx:#e0e3ec;--dm:#6b7190;--ac:#7c6af0;--ac-bg:rgba(124,106,240,.08);--ac-bd:rgba(124,106,240,.2);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6;}
+
+.hero{padding:2.8rem 1.5rem 1.3rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(124,106,240,.07) 0%,transparent 70%);pointer-events:none;}
+.hero-icon{font-size:2.2rem;display:block;margin-bottom:.5rem;}
+.hero h1{font-family:'Instrument Serif',serif;font-size:2rem;font-weight:400;letter-spacing:-.02em;margin-bottom:.2rem;}
+.hero p{color:var(--dm);font-size:.8rem;max-width:380px;margin:0 auto;}
+
+.stats{display:flex;justify-content:center;gap:1.8rem;padding:.7rem 1.5rem 1.2rem;}
+.stat{text-align:center;}.stat-n{font-family:'IBM Plex Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--ac);}.stat-l{font-size:.62rem;color:var(--dm);text-transform:uppercase;letter-spacing:.1em;}
+
+.sw{max-width:620px;margin:0 auto .9rem;padding:0 1.2rem;}
+.si{width:100%;padding:.6rem 1rem .6rem 2.4rem;background:var(--s1);border:1px solid var(--bd);border-radius:10px;color:var(--tx);font-family:'Manrope',sans-serif;font-size:.83rem;outline:none;transition:.3s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' fill='%236b7190' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:.75rem center;}
+.si:focus{border-color:var(--ac);background-color:var(--s2);}.si::placeholder{color:var(--dm);}
+
+.mat-list{max-width:620px;margin:0 auto;padding:0 1.2rem 5rem;display:flex;flex-direction:column;gap:.5rem;}
+.mat-group{border-radius:12px;overflow:hidden;border:1px solid var(--bd);background:var(--s1);transition:border-color .3s;}
+.mat-group.open{border-color:var(--ac-bd);}
+.mat-header{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;cursor:pointer;user-select:none;transition:background .2s;}
+.mat-header:hover{background:var(--s2);}
+.mat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.mat-name{flex:1;font-weight:700;font-size:.84rem;}
+.mat-count{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--dm);background:var(--s2);padding:.15rem .45rem;border-radius:4px;}
+.mat-chev{color:var(--dm);font-size:.65rem;transition:transform .3s;flex-shrink:0;}
+.mat-group.open .mat-chev{transform:rotate(180deg);color:var(--ac);}
+.mat-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.mat-group.open .mat-body{max-height:3000px;}
+.mat-inner{padding:0 .5rem .5rem;}
+
+.app{display:flex;align-items:center;gap:.7rem;padding:.65rem .8rem;background:var(--s2);border:1px solid transparent;border-radius:10px;text-decoration:none;color:var(--tx);transition:all .2s;cursor:pointer;margin-top:.35rem;}
+.app:hover{border-color:var(--ac-bd);background:rgba(124,106,240,.04);transform:translateX(3px);}
+.app-ic{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
+.app-body{flex:1;min-width:0;}
+.app-t{font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.app-sub{font-size:.67rem;color:var(--dm);display:flex;align-items:center;gap:.4rem;margin-top:.05rem;}
+.app-del{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;color:var(--dm);font-size:.68rem;cursor:pointer;transition:.2s;flex-shrink:0;opacity:0;}
+.app:hover .app-del{opacity:1;}
+.app-del:hover{background:rgba(224,82,82,.15);border-color:rgba(224,82,82,.3);color:#e05252;}
+.app-arr{color:var(--dm);font-size:.7rem;transition:.2s;flex-shrink:0;}.app:hover .app-arr{color:var(--ac);}
+
+.empty-mat{padding:1rem .8rem;text-align:center;color:var(--dm);font-size:.78rem;font-style:italic;}
+
+/* RESTORE BAR */
+.restore-bar{max-width:620px;margin:0 auto;padding:.5rem 1.2rem 0;display:none;}
+.restore-bar.show{display:block;}
+.restore-btn{font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--dm);background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:.25rem .6rem;cursor:pointer;transition:.2s;}
+.restore-btn:hover{color:var(--tx);border-color:var(--ac);}
+
+/* FAB */
+.fab{position:fixed;bottom:1.5rem;right:1.5rem;width:52px;height:52px;border-radius:14px;background:var(--ac);border:none;color:#fff;font-size:1.5rem;font-weight:300;cursor:pointer;box-shadow:0 6px 24px rgba(124,106,240,.4);transition:all .25s;display:flex;align-items:center;justify-content:center;z-index:200;}.fab:hover{transform:scale(1.08);box-shadow:0 8px 30px rgba(124,106,240,.5);}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;}.ov.show{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:1.5rem;width:100%;max-width:440px;animation:mIn .3s;max-height:90vh;overflow-y:auto;}
+@keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal h2{font-family:'Instrument Serif',serif;font-size:1.2rem;font-weight:400;margin-bottom:.2rem;}.modal>p{color:var(--dm);font-size:.73rem;margin-bottom:1rem;}
+.modal label{display:block;font-size:.7rem;font-weight:700;color:var(--dm);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.25rem;margin-top:.65rem;}
+.modal input,.modal select{width:100%;padding:.5rem .7rem;background:var(--s2);border:1px solid var(--bd);border-radius:8px;color:var(--tx);font-family:'Manrope',sans-serif;font-size:.82rem;outline:none;transition:.2s;}.modal input:focus,.modal select:focus{border-color:var(--ac);}
+.modal select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236b7190' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - .7rem) center;background-color:var(--s2);}.modal select option{background:var(--s2);color:var(--tx);}
+.mr{display:flex;gap:.6rem;}.mr>*{flex:1;}
+.m-acts{display:flex;gap:.5rem;margin-top:1.1rem;}
+.mb{flex:1;padding:.55rem;border-radius:8px;border:none;font-family:'Manrope',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;}
+.mc{background:var(--s2);color:var(--dm);border:1px solid var(--bd);}.mc:hover{color:var(--tx);border-color:var(--dm);}
+.ms{background:var(--ac);color:#fff;}.ms:hover{box-shadow:0 4px 16px rgba(124,106,240,.35);}.ms:disabled{opacity:.35;cursor:not-allowed;}
+.eg{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.25rem;}
+.eo{width:30px;height:30px;border-radius:6px;border:1px solid var(--bd);background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:.85rem;cursor:pointer;transition:.2s;}.eo:hover,.eo.sel{border-color:var(--ac);background:var(--ac-bg);}
+
+.code-box{display:none;margin-top:1rem;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:.75rem;position:relative;}
+.code-box.show{display:block;animation:mIn .3s;}
+.code-box p{font-size:.66rem;color:var(--dm);margin-bottom:.35rem;}
+.code-box code{display:block;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--ac);word-break:break-all;line-height:1.5;padding:.45rem;background:var(--s2);border-radius:6px;user-select:all;}
+.code-copy{position:absolute;top:.55rem;right:.55rem;font-size:.62rem;padding:.2rem .45rem;border-radius:5px;border:1px solid var(--bd);background:var(--s2);color:var(--dm);cursor:pointer;font-family:'Manrope',sans-serif;transition:.2s;}.code-copy:hover{color:var(--tx);border-color:var(--ac);}
+
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--s1);border:1px solid var(--ac-bd);border-radius:10px;padding:.5rem 1rem;font-size:.76rem;color:var(--tx);opacity:0;transition:.3s;z-index:400;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.4);white-space:nowrap;}.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+.footer{text-align:center;padding:1.2rem;color:var(--dm);font-size:.62rem;border-top:1px solid var(--bd);max-width:620px;margin:0 auto;}
+
+@media(max-width:480px){.hero h1{font-size:1.55rem;}.stats{gap:1rem;}.stat-n{font-size:1.15rem;}.fab{bottom:1rem;right:1rem;width:48px;height:48px;border-radius:12px;font-size:1.3rem;}}
+</style>
+</head>
+<body>
+<div class="hero"><span class="hero-icon">🧠</span><h1>Studio Medicina</h1><p>Webapp interattive — Outline + Flashcard</p></div>
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="sM">0</div><div class="stat-l">Materie</div></div>
+  <div class="stat"><div class="stat-n" id="sA">0</div><div class="stat-l">Argomenti</div></div>
+  <div class="stat"><div class="stat-n" id="sC">0</div><div class="stat-l">Flashcard</div></div>
+</div>
+<div class="sw"><input class="si" type="text" placeholder="Cerca argomento o materia..." oninput="render()"></div>
+<div class="restore-bar" id="rbar"><button class="restore-btn" onclick="restoreAll()">↺ Ripristina argomenti rimossi</button></div>
+<div class="mat-list" id="list"></div>
+<div class="footer">Premi + per aggiungere · Passa il mouse su un argomento per eliminarlo</div>
+
+<button class="fab" onclick="openM()" title="Aggiungi argomento">+</button>
+<div class="toast" id="toast"></div>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()">
+<div class="modal">
+  <h2>Nuovo argomento</h2><p>Aggiungi una webapp alla libreria</p>
+  <label>Titolo *</label><input id="iT" placeholder="es. Leucemia a Cellule Capellute" oninput="chk()">
+  <label>Sottotitolo</label><input id="iS" placeholder="es. Hairy Cell Leukemia (HCL)">
+  <label>Nome file HTML *</label><input id="iF" placeholder="es. hcl-tricoleucemia.html" oninput="chk()">
+  <div class="mr"><div><label>Materia *</label><select id="iM" onchange="chk()"><option value="">Seleziona...</option>
+    <option>Anatomia Patologica</option><option>Cardiologia</option><option>Chirurgia</option><option>Chirurgia Plastica</option><option>Clinica Chirurgica</option><option>Clinica Medica</option><option>Dermatologia</option><option>Diagnostica</option><option>Ematologia</option><option>Emergenze</option><option>Endocrinologia</option><option>Farmacologia</option><option>Gastroenterologia</option><option>Geriatria</option><option>Ginecologia</option><option>Igiene</option><option>Infettivologia</option><option>Medicina Legale</option><option>Nefrologia</option><option>Neurologia</option><option>Oculistica</option><option>Oncologia</option><option>ORL</option><option>Ortopedia</option><option>Pediatria</option><option>Pneumologia</option><option>Psichiatria</option><option>Reumatologia</option><option>Tirocinio Pratico-Valutativo</option><option>Urologia</option><option>Altro</option>
+  </select></div><div><label>N° Flashcard</label><input id="iN" type="number" placeholder="57" min="0"></div></div>
+  <label>Icona</label><div class="eg" id="eg"></div>
+  <div class="m-acts"><button class="mb mc" onclick="closeM()">Annulla</button><button class="mb ms" id="sv" disabled onclick="addA()">Aggiungi</button></div>
+  <div class="code-box" id="cbox">
+    <p>✅ Aggiunto! Per renderlo permanente su tutti i dispositivi, copia questa riga nel file index.html:</p>
+    <code id="ccode"></code>
+    <button class="code-copy" onclick="cpCode()">Copia</button>
+  </div>
+</div></div>
+
+<script>
+/*
+ * ══════════════════════════════════════════════════════════════
+ *  REGISTRO ARGOMENTI (HARDCODED — visibili su tutti i device)
+ * ══════════════════════════════════════════════════════════════
+ */
+const H = [
+  {t:"Leucemia a Cellule Capellute",s:"Hairy Cell Leukemia (HCL)",f:"hcl-tricoleucemia.html",m:"Ematologia",i:"🔬",c:57},
+  // ── AGGIUNGI QUI ──
+
+  // ── FINE ARGOMENTI ──
+];
+
+/*
+ *  localStorage keys:
+ *  studio-med-x    = aggiunte temporanee (array)
+ *  studio-med-del  = file rimossi / blacklist (array di nomi file)
+ */
+const LK_X='studio-med-x', LK_D='studio-med-del';
+function ldX(){try{return JSON.parse(localStorage.getItem(LK_X)||'[]');}catch{return[];}}
+function svX(a){localStorage.setItem(LK_X,JSON.stringify(a));}
+function ldD(){try{return JSON.parse(localStorage.getItem(LK_D)||'[]');}catch{return[];}}
+function svD(a){localStorage.setItem(LK_D,JSON.stringify(a));}
+
+let xtra=ldX(), deleted=ldD();
+
+function all(){
+  const bl=new Set(deleted);
+  const seen=new Set();
+  const r=[];
+  H.forEach(a=>{if(!bl.has(a.f)&&!seen.has(a.f)){r.push({...a,src:'h'});seen.add(a.f);}});
+  xtra.forEach(a=>{if(!bl.has(a.f)&&!seen.has(a.f)){r.push({...a,src:'x'});seen.add(a.f);}});
+  return r;
+}
+
+// Colori materie
+const MC={
+  "Ematologia":{c:"#9b72e8",bg:"rgba(155,114,232,.08)",bd:"rgba(155,114,232,.22)"},
+  "Cardiologia":{c:"#e05252",bg:"rgba(224,82,82,.08)",bd:"rgba(224,82,82,.22)"},
+  "Oncologia":{c:"#e8913a",bg:"rgba(232,145,58,.08)",bd:"rgba(232,145,58,.22)"},
+  "Neurologia":{c:"#4a8fe7",bg:"rgba(74,143,231,.08)",bd:"rgba(74,143,231,.22)"},
+  "Psichiatria":{c:"#e06b9e",bg:"rgba(224,107,158,.08)",bd:"rgba(224,107,158,.22)"},
+  "Pneumologia":{c:"#3dbd6e",bg:"rgba(61,189,110,.08)",bd:"rgba(61,189,110,.22)"},
+  "Gastroenterologia":{c:"#e6c84d",bg:"rgba(230,200,77,.08)",bd:"rgba(230,200,77,.22)"},
+  "Dermatologia":{c:"#d97b5e",bg:"rgba(217,123,94,.08)",bd:"rgba(217,123,94,.22)"},
+  "Nefrologia":{c:"#5ba4c9",bg:"rgba(91,164,201,.08)",bd:"rgba(91,164,201,.22)"},
+  "Endocrinologia":{c:"#c48be0",bg:"rgba(196,139,224,.08)",bd:"rgba(196,139,224,.22)"},
+  "Reumatologia":{c:"#d97b5e",bg:"rgba(217,123,94,.08)",bd:"rgba(217,123,94,.22)"},
+  "Infettivologia":{c:"#4ecb71",bg:"rgba(78,203,113,.08)",bd:"rgba(78,203,113,.22)"},
+  "Medicina Legale":{c:"#b08458",bg:"rgba(176,132,88,.08)",bd:"rgba(176,132,88,.22)"},
+  "Anatomia Patologica":{c:"#e06b9e",bg:"rgba(224,107,158,.08)",bd:"rgba(224,107,158,.22)"},
+  "Farmacologia":{c:"#7c6af0",bg:"rgba(124,106,240,.08)",bd:"rgba(124,106,240,.22)"},
+  "Chirurgia":{c:"#e05252",bg:"rgba(224,82,82,.08)",bd:"rgba(224,82,82,.22)"},
+  "Ginecologia":{c:"#e06b9e",bg:"rgba(224,107,158,.08)",bd:"rgba(224,107,158,.22)"},
+  "Pediatria":{c:"#5bc4e8",bg:"rgba(91,196,232,.08)",bd:"rgba(91,196,232,.22)"},
+  "Ortopedia":{c:"#b08458",bg:"rgba(176,132,88,.08)",bd:"rgba(176,132,88,.22)"},
+  "Urologia":{c:"#5ba4c9",bg:"rgba(91,164,201,.08)",bd:"rgba(91,164,201,.22)"},
+  "ORL":{c:"#e6c84d",bg:"rgba(230,200,77,.08)",bd:"rgba(230,200,77,.22)"},
+  "Oculistica":{c:"#4a8fe7",bg:"rgba(74,143,231,.08)",bd:"rgba(74,143,231,.22)"},
+  "Clinica Medica":{c:"#5b9cf5",bg:"rgba(91,156,245,.08)",bd:"rgba(91,156,245,.22)"},
+  "Clinica Chirurgica":{c:"#e8644a",bg:"rgba(232,100,74,.08)",bd:"rgba(232,100,74,.22)"},
+  "Tirocinio Pratico-Valutativo":{c:"#6bc9a0",bg:"rgba(107,201,160,.08)",bd:"rgba(107,201,160,.22)"},
+  "Chirurgia Plastica":{c:"#d4739d",bg:"rgba(212,115,157,.08)",bd:"rgba(212,115,157,.22)"},
+  "Diagnostica":{c:"#a78bfa",bg:"rgba(167,139,250,.08)",bd:"rgba(167,139,250,.22)"},
+  "Emergenze":{c:"#f0605e",bg:"rgba(240,96,94,.08)",bd:"rgba(240,96,94,.22)"},
+  "Geriatria":{c:"#c4956a",bg:"rgba(196,149,106,.08)",bd:"rgba(196,149,106,.22)"},
+  "Igiene":{c:"#52c4a0",bg:"rgba(82,196,160,.08)",bd:"rgba(82,196,160,.22)"},
+};
+function gc(m){return MC[m]||{c:"#6b7190",bg:"rgba(107,113,144,.08)",bd:"rgba(107,113,144,.2)"};}
+
+// Emoji
+const EM=['🔬','🧬','🫀','🧠','💊','🩺','🦴','👁️','🫁','🩸','🧪','💉','🏥','📋','⚕️','🔎'];
+let sE='🔬';
+function rE(){document.getElementById('eg').innerHTML=EM.map(e=>`<div class="eo ${e===sE?'sel':''}" onclick="pE('${e}')">${e}</div>`).join('');}
+function pE(e){sE=e;rE();}
+
+let openMats=new Set();
+
+function render(){
+  const apps=all();
+  const q=document.querySelector('.si').value.toLowerCase();
+  const filtered=apps.filter(a=>!q||a.t.toLowerCase().includes(q)||(a.s||'').toLowerCase().includes(q)||a.m.toLowerCase().includes(q));
+  if(q) filtered.forEach(a=>openMats.add(a.m));
+
+  // Group
+  const groups={};
+  filtered.forEach(a=>{if(!groups[a.m])groups[a.m]=[];groups[a.m].push(a);});
+  const materie=Object.keys(groups).sort();
+
+  // Stats
+  document.getElementById('sM').textContent=materie.length;
+  document.getElementById('sA').textContent=filtered.length;
+  document.getElementById('sC').textContent=filtered.reduce((s,a)=>s+(a.c||0),0);
+
+  // Restore bar
+  const rbar=document.getElementById('rbar');
+  rbar.classList.toggle('show',deleted.length>0);
+
+  const el=document.getElementById('list');
+  if(!filtered.length){
+    el.innerHTML=apps.length===0
+      ?`<div class="empty-mat" style="padding:3rem"><span style="font-size:2rem;display:block;margin-bottom:.5rem;opacity:.4">📚</span>Nessun argomento ancora<br><span style="font-size:.7rem">Premi + per aggiungere la tua prima webapp</span></div>`
+      :`<div class="empty-mat">Nessun risultato per "${q}"</div>`;
+    return;
+  }
+
+  el.innerHTML=materie.map(m=>{
+    const col=gc(m);
+    const isOpen=openMats.has(m);
+    const list=groups[m];
+    const tc=list.reduce((s,a)=>s+(a.c||0),0);
+    return`<div class="mat-group${isOpen?' open':''}" data-m="${m}">
+      <div class="mat-header" onclick="togM('${m}')">
+        <div class="mat-dot" style="background:${col.c}"></div>
+        <div class="mat-name">${m}</div>
+        <div class="mat-count">${list.length} ${list.length===1?'arg.':'arg.'}${tc?' · '+tc+' cards':''}</div>
+        <div class="mat-chev">▼</div>
+      </div>
+      <div class="mat-body"><div class="mat-inner">
+        ${list.map(a=>`<a class="app" href="${a.f}">
+          <div class="app-ic" style="background:${col.bg};border:1px solid ${col.bd}">${a.i||'📋'}</div>
+          <div class="app-body">
+            <div class="app-t">${a.t}</div>
+            <div class="app-sub">${a.s?`<span>${a.s}</span>`:''}${a.c?`<span>· ${a.c} cards</span>`:''}</div>
+          </div>
+          <div class="app-del" onclick="event.preventDefault();event.stopPropagation();delA('${a.f}','${a.t.replace(/'/g,"\\'")}')" title="Elimina">✕</div>
+          <div class="app-arr">→</div>
+        </a>`).join('')}
+      </div></div>
+    </div>`;
+  }).join('');
+}
+
+function togM(m){if(openMats.has(m))openMats.delete(m);else openMats.add(m);render();}
+
+// ═══════ DELETE (works on ALL apps) ═══════
+function delA(file,name){
+  if(!confirm('Eliminare "'+name+'" dalla libreria?\n\n(Il file HTML resta nella cartella, puoi sempre riaggiungerlo.)'))return;
+  // Add to blacklist
+  deleted.push(file);
+  svD(deleted);
+  // Also remove from xtra if it was there
+  xtra=xtra.filter(a=>a.f!==file);
+  svX(xtra);
+  render();
+  showT(name+' eliminato');
+}
+
+// ═══════ RESTORE ALL ═══════
+function restoreAll(){
+  if(!confirm('Ripristinare tutti gli argomenti rimossi? ('+deleted.length+' elementi)'))return;
+  deleted=[];
+  svD(deleted);
+  render();
+  showT('Tutti gli argomenti ripristinati');
+}
+
+// ═══════ MODAL ═══════
+function openM(){
+  document.getElementById('ov').classList.add('show');
+  ['iT','iS','iF','iN'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('iM').value='';sE='🔬';rE();chk();
+  document.getElementById('cbox').classList.remove('show');
+  setTimeout(()=>document.getElementById('iT').focus(),100);
+}
+function closeM(){document.getElementById('ov').classList.remove('show');}
+function chk(){document.getElementById('sv').disabled=!(document.getElementById('iT').value.trim()&&document.getElementById('iF').value.trim()&&document.getElementById('iM').value);}
+
+function addA(){
+  const a={t:document.getElementById('iT').value.trim(),s:document.getElementById('iS').value.trim(),f:document.getElementById('iF').value.trim(),m:document.getElementById('iM').value,i:sE,c:parseInt(document.getElementById('iN').value)||0};
+  if(!a.f.endsWith('.html'))a.f+='.html';
+  // Remove from blacklist if was there
+  deleted=deleted.filter(f=>f!==a.f);svD(deleted);
+  xtra.push(a);svX(xtra);
+  openMats.add(a.m);
+  render();
+  showT('✓ '+a.t+' aggiunto');
+  const line=`  {t:"${a.t}",s:"${a.s}",f:"${a.f}",m:"${a.m}",i:"${a.i}",c:${a.c}},`;
+  document.getElementById('ccode').textContent=line;
+  document.getElementById('cbox').classList.add('show');
+  document.getElementById('sv').disabled=true;
+}
+
+function cpCode(){
+  const code=document.getElementById('ccode').textContent;
+  navigator.clipboard.writeText(code).then(()=>showT('Riga copiata!')).catch(()=>{
+    const r=document.createRange();r.selectNode(document.getElementById('ccode'));
+    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+    document.execCommand('copy');showT('Riga copiata!');
+  });
+}
+
+function showT(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();if(e.key==='Enter'&&document.getElementById('ov').classList.contains('show')&&!document.getElementById('sv').disabled)addA();});
+
+rE();render();
+</script>
+</body>
+</html>
